@@ -14,6 +14,7 @@ public class BossController : MonoBehaviour
     float health;
     float fireTimer;
     Vector3 startPosition;
+    bool defeated;
 
     // UI表示用に現在のHPと最大HPを公開
     public float Health { get { return health; } }
@@ -63,9 +64,13 @@ public class BossController : MonoBehaviour
     // ダメージ処理
     public void TakeDamage(float damage)
     {
+        if (defeated) return;
+
         health = Mathf.Max(0f, health - damage);
         if (health <= 0f)
         {
+            // 同じフレームに複数の弾が当たっても撃破処理は一度だけ行う
+            defeated = true;
             // コース1ならコース2へ進み、コース2なら全クリになる
             CourseManager.EnsureExists();
             CourseManager.Instance.OnBossDefeated();

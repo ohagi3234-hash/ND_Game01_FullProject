@@ -10,6 +10,12 @@ Unity 6.3 LTS（6000.3.11f1）で作成した、弾を撃ち返す2Dゲームで
 - 右クリックで捕まえた弾をまとめてボスへ撃ち返します。
 - 通常弾は8ダメージ、撃ち返した弾は40ダメージを与えます。
 
+## コース
+
+- コース1のボスを倒すと、2.5秒後にコース2が始まります。
+- コース2はコース1より難しくなります。ボスHP 500、発射間隔 0.95秒、敵弾の速さ 4.2、ボスの移動も速く幅も広くなります。
+- コース2のボスを倒すと「ALL CLEAR!」が表示されます。最初から遊び直す時は、Playを止めてもう一度Playしてください。
+
 ## コードの仕組み
 
 クラスごとの処理や設定値は [`doc/`](doc/README.md) の説明書を参照してください。
@@ -23,6 +29,7 @@ Unity 6.3 LTS（6000.3.11f1）で作成した、弾を撃ち返す2Dゲームで
 | `Assets/Scripts/EnemyBullet.cs` | 敵弾の追尾、捕獲、撃ち返し後の移動 |
 | `Assets/Scripts/BossController.cs` | ボスの移動、攻撃、HP管理 |
 | `Assets/Scripts/GameHUD.cs` | ゲーム情報の画面表示 |
+| `Assets/Scripts/CourseManager.cs` | コース進行、コース1クリアでコース2へ、コース2クリアで全クリ |
 | `Assets/Editor/NDGameSetup.cs` | Unity Editor上でゲーム用シーンとプレハブを作成 |
 
 各クラスの詳しい説明：[doc/README.md](doc/README.md)

@@ -98,6 +98,10 @@ public static class NDGameSetup
         GameObject hud = new GameObject("Game HUD");
         hud.AddComponent<GameHUD>();
 
+        // コース進行管理用オブジェクト
+        GameObject courseManager = new GameObject("Course Manager");
+        courseManager.AddComponent<CourseManager>();
+
         // 画面の枠（壁）を配置
         MakeWall("Top Wall", new Vector2(0, 5.35f), new Vector2(18f, 0.25f));
         MakeWall("Bottom Wall", new Vector2(0, -5.35f), new Vector2(18f, 0.25f));
