@@ -8,6 +8,8 @@ public class BossController : MonoBehaviour
     [SerializeField] float fireInterval = 1.35f;
     [SerializeField] float spawnOffset = 0.7f;
     [SerializeField] float normalBulletDamage = 8f;
+    [SerializeField] float moveSpeed = 1.15f;
+    [SerializeField] float moveAmplitude = 1.05f;
 
     float health;
     float fireTimer;
@@ -19,6 +21,12 @@ public class BossController : MonoBehaviour
 
     void Start()
     {
+        // コース2では CourseManager の設定値で上書きする。コース1は今まで通り。
+        maxHealth = CourseManager.BossHealth;
+        fireInterval = CourseManager.FireInterval;
+        moveSpeed = CourseManager.BossMoveSpeed;
+        moveAmplitude = CourseManager.BossMoveAmplitude;
+
         health = maxHealth;
         startPosition = transform.position;
         fireTimer = 0.7f;
@@ -27,7 +35,7 @@ public class BossController : MonoBehaviour
     void Update()
     {
         // 上下にゆらゆら移動させる
-        float offsetY = Mathf.Sin(Time.time * 1.15f) * 1.05f;
+        float offsetY = Mathf.Sin(Time.time * moveSpeed) * moveAmplitude;
         transform.position = startPosition + Vector3.up * offsetY;
 
         // 一定時間ごとに弾を発射
@@ -58,7 +66,9 @@ public class BossController : MonoBehaviour
         health = Mathf.Max(0f, health - damage);
         if (health <= 0f)
         {
-            GameHUD.ShowMessage("BOSS DEFEATED!");
+            // コース1ならコース2へ進み、コース2なら全クリになる
+            CourseManager.EnsureExists();
+            CourseManager.Instance.OnBossDefeated();
             Destroy(gameObject);
         }
     }

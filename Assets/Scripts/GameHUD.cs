@@ -28,7 +28,7 @@ public class GameHUD : MonoBehaviour
         BossController boss = FindFirstObjectByType<BossController>();
 
         // 左上にタイトルと操作説明を表示
-        GUI.Label(new Rect(18, 14, 600, 32), "CATCH & RETURN  /  ND_Game01", title);
+        GUI.Label(new Rect(18, 14, 600, 32), "CATCH & RETURN  /  ND_Game01  /  " + CourseManager.CourseLabel, title);
         GUI.Label(new Rect(20, 50, 520, 28), "Left Click: Shoot    Right Click: Return captured bullets", info);
 
         if (player)

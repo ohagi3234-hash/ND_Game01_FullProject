@@ -23,6 +23,9 @@ public class EnemyBullet : MonoBehaviour
     {
         player = FindFirstObjectByType<PlayerController>();
 
+        // コース2では弾の速さを上げる。コース1は今まで通り。
+        enemySpeed = CourseManager.EnemyBulletSpeed;
+
         // 物理挙動で勝手に落ちないように設定
         Rigidbody2D rb = GetComponent<Rigidbody2D>();
         rb.bodyType = RigidbodyType2D.Kinematic;
